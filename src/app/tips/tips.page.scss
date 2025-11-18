@@ -1,0 +1,114 @@
+ion-toolbar {
+  --background: #e788ac;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 10px;
+  color: white;
+  font-weight: bold;
+}
+.tips-content {
+  --background: #fff;
+  font-family: 'Poppins', sans-serif;
+  padding: 15px;
+}
+
+.banner {
+  width: 90%;
+  max-width: 400px;
+}
+.text {
+    margin-bottom: 10px;
+    color: #555;
+    font-size: 0.95rem;
+    text-align: center;
+}
+.boton {
+  --background: #ff69b4;
+  --background-activated: #ff85c1;
+    --color: white;
+    border-radius: 25px;
+    font-weight: bold;
+    box-shadow: 0 4px 8px rgba(233, 30, 99, 0.2);
+    transition: background-color 0.3s ease;
+    display: block;
+    margin: 0 auto;
+}
+
+.tips-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+  justify-items: center;
+  padding: 20px;
+}
+
+.tip-card {
+  width: 100%;
+  max-width: 400px;
+  --background: #ffe6ef;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(255, 105, 180, 0.2);
+  transition: transform 0.2s ease-in-out;
+}
+
+.tip-card:hover {
+  transform: translateY(-3px);
+}
+@media (max-width: 480px) {
+  .tips-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 10px;
+  justify-items: center;
+  padding: 20px;
+}
+.tip-card {
+  width: 100%;
+  max-width: 350px;
+  --background: #ffe6ef;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(255, 105, 180, 0.2);
+  transition: transform 0.2s ease-in-out;
+}
+
+.tip-card:hover {
+  transform: translateY(-3px);
+}
+}
+ion-card-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+ion-card-title {
+  color: #d63384;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+ion-card-content {
+  color: #444;
+  font-size: 0.95rem;
+  text-align: left;
+  line-height: 1.6;
+}
+
+ion-icon {
+  font-size: 1.6rem;
+  color: #e91e63;
+}
+
+.footer{
+  text-align: center;
+  padding: 10px;
+  color: #c2185b;
+  font-style: italic;
+  font-size: 14px;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}

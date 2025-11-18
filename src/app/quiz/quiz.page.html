@@ -1,0 +1,63 @@
+<ion-header>
+  <ion-toolbar>
+   <ion-buttons slot="end">
+      <ion-button (click)="volver()">Volver</ion-button>
+    </ion-buttons>
+      <ion-buttons slot="start">
+        <ion-back-button (click)="volver()"></ion-back-button>
+      </ion-buttons>
+    <ion-title>Quiz</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="quiz-content ion-padding">
+  <div class="quiz-container" *ngIf="!quizTerminado; else resultados">
+    <h2>Pregunta {{ indiceActual + 1 }} de {{ preguntas.length }}</h2>
+
+    <!-- Barra de progreso -->
+    <ion-progress-bar
+      [value]="(indiceActual + 1) / preguntas.length" color="tertiary"
+    ></ion-progress-bar>
+
+    <div class="pregunta">
+      <h3>{{ preguntas[indiceActual].pregunta }}</h3>
+    </div>
+
+    <!-- Opciones -->
+    <ion-list>
+      <ion-item
+        *ngFor="let opcion of preguntas[indiceActual].opciones; let i = index"
+        (click)="seleccionarRespuesta(i)"
+        [class.correcta]="
+          mostrarRespuesta && i === preguntas[indiceActual].respuestaCorrecta"
+        [class.incorrecta]="
+          mostrarRespuesta && i === respuestaSeleccionada && i !== preguntas[indiceActual].respuestaCorrecta">
+        <ion-label>{{ opcion }}</ion-label>
+      </ion-item>
+    </ion-list>
+
+    <!-- Botón siguiente -->
+    <ion-button *ngIf="mostrarRespuesta" (click)="siguientePregunta()" >
+      {{ indiceActual + 1 === preguntas.length ? 'Finalizar' : 'Siguiente' }}
+    </ion-button>
+  </div>
+
+  <!-- Resultado final -->
+  <ng-template #resultados>
+    <div class="resultado-container">
+      <h2>🎉 ¡Has terminado el quiz!</h2>
+      <p>Tu puntaje: <strong>{{ puntaje }}/{{ preguntas.length }}</strong></p>
+      <ion-text color="primary">
+        <h3>{{ mensajeFinal }}</h3>
+      </ion-text>
+
+      <ion-button expand="block" class="boton" (click)="reiniciarQuiz()">
+        Volver a intentar
+      </ion-button>
+
+      <ion-button expand="block" color="medium" routerLink="/tips">
+        Volver a Tips
+      </ion-button>
+    </div>
+  </ng-template>
+</ion-content>

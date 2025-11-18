@@ -1,0 +1,72 @@
+/* Fondo general de dos tonos */
+ion-content {
+  --background: none; /* Quitamos el fondo por defecto de Ionic */
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Contenedor del registro */
+.register-container {
+  position: relative;
+  z-index: 1;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  padding: 2rem;
+  width: 90%;
+  height: 600px;
+  max-width: 400px;
+  text-align: center; 
+  margin-left: 35%;
+  //margin-left: 5%;
+  margin: 20px auto 0 auto;
+  
+}
+
+/* Imagen del logo */
+.logo {
+  width: 50%;
+  height: auto;
+  margin: 5px auto 0rem;
+}
+
+/* Título */
+.title {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #7c7b7b;
+  margin: 5px 0 1.2rem 0;
+}
+
+/* Campos de entrada */
+ion-item {
+  --background: #f6f5f4;
+  border-radius: 12px;
+  margin-bottom: 0.8rem;
+}
+
+/* Botones */
+ion-button {
+  margin-top: 1.5rem;
+  width: 100%;
+  --background: #f97899;
+  --background-activated: #f85480;
+  --border-radius: 10px;
+  color: #ffffff;
+  font-weight: bold;
+}
+ion-content::after {
+  content: '';
+  position: absolute;
+  top: -5%;
+  left: 0;
+  width: 120%;
+  height: 100%;
+  background: #f9dce3;
+  clip-path: ellipse(70% 55% at 30% 40%);
+  z-index: -1;
+}

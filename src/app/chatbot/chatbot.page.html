@@ -1,0 +1,45 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="end">
+      <ion-button (click)="volver()">Volver</ion-button>
+    </ion-buttons>
+     <ion-buttons slot="start">
+      <ion-back-button (click)="volver()"></ion-back-button>
+    </ion-buttons>
+    <ion-buttons slot="start">
+      <ion-button > <img src="../../assets/Soy_Rosa.png" width="35px" alt="" title="Chat con Rosa"> Chatea con Rosa, tu asistente virtual segura y disponible 24/7.</ion-button>
+    </ion-buttons>    
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="chat-content">
+
+  <div class="chat-container">
+
+    <div *ngFor="let msg of mensajes" 
+         [ngClass]="msg.remitente === 'usuario' ? 'mensaje-usuario' : 'mensaje-bot'">
+
+      <div class="burbuja">
+        <p>{{ msg.texto }}</p>
+      </div>
+
+    </div>
+
+  </div>
+
+</ion-content>
+
+<!-- Input fijo abajo -->
+<ion-footer>
+  <ion-toolbar class="input-bar">
+    <ion-input 
+      placeholder="     Escribe tu mensaje..." [(ngModel)]="mensaje" (keyup.enter)="enviarMensaje()">
+    </ion-input>
+
+    <ion-buttons slot="end">
+      <ion-button (click)="enviarMensaje()" class="chatbot">Enviar
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-footer>
+

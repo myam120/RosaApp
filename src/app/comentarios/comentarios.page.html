@@ -1,0 +1,79 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="end">
+      <ion-button (click)="volver()">Volver</ion-button>
+    </ion-buttons>
+    <ion-buttons slot="start">
+      <ion-back-button (click)="volver()"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Comentarios</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="comentarios-content ion-padding">
+
+  <!-- NUEVO COMENTARIO -->
+  <ion-card class="nuevo-comentario">
+    <ion-card-header>
+      <ion-card-title>Dejanos tu opinión</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-textarea [(ngModel)]="nuevoComentario" placeholder="Escribe tu comentario..." autoGrow="true"></ion-textarea>
+
+      <!-- ⭐ Calificación interactiva -->
+      <div class="stars">
+        <svg *ngFor="let star of [1,2,3,4,5]" (click)="calificar(star)" [class.filled]="star <= calificacion"
+          [class.animate]="star === calificacion" xmlns="http://www.w3.org/2000/svg" width="30" height="30"
+          viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round">
+          <polygon
+            points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+          </polygon>
+        </svg>
+      </div>
+
+      <ion-button class="boton" (click)="guardarComentario()">
+        Publicar
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  <h2 class="titulo-lista">Comentarios de la comunidad</h2>
+
+  <!-- LISTA DE COMENTARIOS -->
+  <ion-list *ngIf="comentarios.length > 0; else sinComentarios">
+    <ion-item *ngFor="let item of comentarios">
+      <ion-label class="comentario-item">
+        <h3>{{ item.usuario_nombre || 'Usuario' }}</h3>
+        <p>{{ item.mensaje }}</p>
+
+        <!-- Mostrar calificación -->
+        <div class="stars small">
+          <svg *ngFor="let star of [1,2,3,4,5]" [class.filled]="star <= item.calificacion"
+            xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon
+              points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+            </polygon>
+          </svg>
+        </div>
+
+        <small>{{ item.creado_en | date:'medium' }}</small>
+      </ion-label>
+
+      <ion-buttons slot="end" *ngIf="item.usuario_id === usuarioId">
+        <ion-button (click)="editarComentario(item)">
+          <img src="../../assets/edita-Photoroom.png" width="22px" alt="">
+        </ion-button>
+        <ion-button (click)="eliminarComentario(item.id)">
+          <img src="../../assets/delet-Photoroom.png" width="22px" alt="">
+        </ion-button>
+      </ion-buttons>
+    </ion-item>
+  </ion-list>
+
+  <ng-template #sinComentarios>
+    <p class="sin-comentarios">Aún no hay comentarios. ¡Sé la primera en dejar uno!</p>
+  </ng-template>
+
+</ion-content>

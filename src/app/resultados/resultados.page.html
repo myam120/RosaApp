@@ -1,0 +1,65 @@
+<ion-header>
+    <ion-toolbar>
+        <ion-buttons slot="end">
+            <ion-button (click)="volver()">Volver</ion-button>
+        </ion-buttons>
+        <ion-buttons slot="start">
+            <ion-back-button (click)="volver()"></ion-back-button>
+        </ion-buttons>
+        <ion-title>Resultados</ion-title>
+    </ion-toolbar>
+</ion-header>
+
+<ion-content class="tips-content">
+    <h1 style="color: #d63384; font-weight: 700; text-align: center;">¿Cómo te fue?</h1>
+    <div class="tips-container">
+        <!-- 1️⃣ Consejos para visitar al médico -->
+        <ion-card class="tip-card">
+            <ion-card-header>
+                <ion-icon name="medkit-outline"></ion-icon>
+                <img src="../../assets/Re1.png" class="banner" alt="">
+                <ion-card-title>Todo está bien</ion-card-title>
+            </ion-card-header>
+            <ion-card-content>
+                ¡Excelente noticia! No notaste ningún cambio en tus senos durante tu autoexploración. Nos alegra mucho
+                pero recuerda que realizar este examen <strong>una vez al mes</strong> esto te ayudará a
+                cuidar tu salud y detectar cualquier cambio a tiempo. ¿Quieres que te recuerde a
+                revisar nuevamente en 2 semanas?
+            </ion-card-content>
+            <ion-button class="boton" (click)="volver()">No</ion-button>
+            <ion-button class="reprograma" (click)="recordatorio()">Programar recordatorio</ion-button>
+        </ion-card>
+
+        <!-- 2️⃣ Buscar sobre el cáncer de mama -->
+        <ion-card class="tip-card">
+            <ion-card-header>
+                <ion-icon name="search-outline"></ion-icon>
+                <img src="../../assets/Re2.png" class="banner" alt="">
+                <ion-card-title>No estoy seguro</ion-card-title>
+            </ion-card-header>
+            <ion-card-content>
+                Si notaste algo inusual al examinar tus senos, ¡mantén la calma! Verifica la zona nuevamente después de
+                tu próximo periodo. Si el cambio persiste, debes consultar a un médico. ¿Quieres que te recuerde
+                revisar nuevamente en 2 semanas? <br><br>
+            </ion-card-content>
+            <ion-button class="boton" (click)="volver()">No</ion-button>
+            <ion-button class="reprograma" (click)="recordatorio()">Programar recordatorio</ion-button>
+        </ion-card>
+
+        <!-- 3️⃣ Cáncer y nutrición -->
+        <ion-card class="tip-card">
+            <ion-card-header>
+                <ion-icon name="nutrition-outline"></ion-icon>
+                <img src="../../assets/Re3.png" class="banner" alt="">
+                <ion-card-title>Noté algo</ion-card-title>
+            </ion-card-header>
+            <ion-card-content>
+                Si notaste algo inusual al examinar tus senos, ¡mantén la calma! Verifica la zona nuevamente después de
+                tu próximo periodo. Si el cambio persiste, debes consultar a un médico. ¿Quieres que te recuerde
+                revisar nuevamente en 2 semanas? <br><br>
+            </ion-card-content>
+            <ion-button class="boton" (click)="volver()">No</ion-button>
+            <ion-button class="reprograma" (click)="recordatorio()">Programar recordatorio</ion-button>
+        </ion-card>
+    </div>
+</ion-content>

@@ -1,0 +1,7 @@
+{
+  "name": "RosaApp",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

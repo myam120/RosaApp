@@ -1,0 +1,52 @@
+ion-toolbar {
+  --background: #e788ac;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 10px;
+  color: white;
+  font-weight: bold;
+}
+.perfil-content {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  --background: #ffe4ec;
+}
+.perfil-container {
+  width: 90%;
+  max-width: 500px;
+  margin: auto;
+  text-align: center;
+}
+
+.perfil-foto {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  margin: 20px auto;
+  display: block;
+  border: 4px solid #f8a0b5;
+  box-shadow: 0 0 10px rgba(255, 105, 180, 0.3);
+}
+
+ion-card {
+  border-radius: 15px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+}
+
+ion-item {
+  margin-bottom: 10px;
+}
+
+.botones {
+  margin-top: 20px;
+  display: flex;
+}
+
+ion-button {
+  font-weight: bold;
+  border-radius: 10px;
+  margin-top: 20px;
+}

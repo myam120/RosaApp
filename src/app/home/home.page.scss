@@ -1,0 +1,271 @@
+
+ion-toolbar {
+  --background: #e788ac;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 10px;
+}
+.text{
+  text-align: left;
+  font-size: 1.1rem;
+}
+.logo {
+  color: #d63384;
+  font-weight: bold;
+  font-size: 1.4rem;
+}
+.RosaApp {
+    height: 65px;
+    width: auto;
+    margin-right: 10px;
+}
+.nav-links {
+  display: flex;
+  gap: 20px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #ffffff;
+  font-weight: 500;
+  font-size: 1.05rem;
+  transition: color 0.2s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: #e5004c;
+  border-bottom: 2px solid #e91e63;
+}
+
+.menu-button {
+  display: none; /* oculto en pantallas grandes */
+}
+
+/* ----------- Responsivo ----------- */
+@media (max-width: 768px) {
+  .nav-links {
+    display: none; /* Oculta el menú horizontal en móvil */
+  }
+    .nav-links a {
+    text-decoration: none;
+    color: #ffffff;
+    font-weight: 500;
+    font-size: 1.1rem;
+    transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+    color: #e5004c;
+    border-bottom: 2px solid #e91e63;
+    }
+  .menu-button {
+    display: block; /* Muestra botón de 3 rayitas */
+    color: white;
+  }
+  .RosaApp {
+    height: 40px;
+    width: auto;
+    display: flex;
+    align-items: center;
+    margin-right: 280px;
+}
+}
+
+/* CONTENIDO PRINCIPAL */
+.home-content {
+  --background: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.home-container {
+  text-align: center;
+  padding: 20px;
+  animation: fadeIn 1.2s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.greeting span {
+  color: #ff4081;
+  font-weight: bold;
+}
+.home-content::before {
+  content: "🌸";
+  position: absolute;
+  font-size: 10rem;
+  color: rgba(255, 192, 203, 0.15);
+  top: 10%;
+  left: 5%;
+}
+
+.banner {
+  width: 60%;
+}
+
+.greeting {
+  font-size: 1.6rem;
+  font-weight: bold;
+  color: #d63384;
+}
+
+.greeting span {
+  color: #ff4081;
+  font-weight: bold;
+}
+
+.subtitle {
+  color: #6c757d;
+  font-style: italic;
+}
+.title {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #c2185b;
+  margin-top: 10px;
+}
+
+ion-button {
+  margin-top: 15px;
+  --background: #ff69b4;
+  --background-activated: #ff85c1;
+  font-weight: bold;
+}
+
+.reminder {
+  margin-top: 25px;
+  background: #ffe6ef;
+  border-radius: none;
+  padding: 15px;
+  width: 100%;
+}
+.footer-message {
+  margin-top: 25px;
+  color: #c2185b;
+  font-weight: 500;
+  font-style: italic;
+}
+/* ----------- Sección imagen + texto lado a lado ----------- */
+.info-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  margin-top: 30px;
+  flex-wrap: wrap; /* para que sea responsive */
+}
+
+.text-section {
+  flex: 1;
+  min-width: 300px;
+}
+
+.image-section {
+  flex: 1;
+  text-align: center;
+}
+
+.image-section .banner {
+  width: 90%;
+  max-width: 450px;
+}
+.boton{
+  margin-bottom: 50px;
+}
+/* Para pantallas pequeñas */
+@media (max-width: 768px) {
+  .info-section {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .image-section .banner {
+    width: 90%;
+  }
+}
+/* 🌸 MENÚ LATERAL MÓVIL */
+ion-menu {
+  --background: linear-gradient(180deg, #ffffff 0%, #ffffff 100%);
+  --width: 60%;
+}
+
+ion-menu::part(backdrop) {
+  background-color: rgba(0, 0, 0, 0.4);
+}
+
+ion-content {
+  --background: transparent;
+}
+
+ion-list {
+  margin-top: 10px;
+  padding: 5px;
+}
+
+ion-item {
+  --background: transparent;
+  --color: #7b1e5a;
+  --padding-start: 10px;
+  --inner-padding-end: 10px;
+  font-weight: 500;
+  font-size: 1.1rem;
+  border-radius: 12px;
+  margin: 8px 10px;
+  transition: all 0.2s ease-in-out;
+}
+
+ion-item ion-icon {
+  color: #c2185b;
+  font-size: 21px;
+  margin-right: 8px;
+}
+
+/* Hover y activo */
+ion-item:hover,
+ion-item.activated {
+  background: rgba(255, 255, 255, 0.4);
+  transform: scale(1.02);
+}
+
+/* Encabezado del menú */
+ion-menu ion-header {
+  background: #e788ac;
+  color: white;
+  text-align: center;
+  padding: 15px 0;
+}
+
+ion-menu ion-header ion-title {
+  font-size: 1.1rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+/* Imagen del logo en el menú */
+ion-menu ion-header img {
+  width: 70px;
+  margin-bottom: 10px;
+}
+
+/* Pequeña animación al abrir el menú */
+ion-menu::part(container) {
+  animation: slideIn 0.4s ease forwards;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}

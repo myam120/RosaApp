@@ -1,0 +1,19 @@
+<ion-content class="login-content">
+  <div class="login-container">
+    <img src="../../assets/RosaApp.png" alt="Logo Rosa App" class="logo">
+
+    <p class="title">Iniciar sesión</p>
+  <ion-item>
+    <ion-input placeholder="Correo" [(ngModel)]="correo"></ion-input>
+  </ion-item>
+  <ion-item>
+    <ion-input type="password" placeholder="Contraseña" [(ngModel)]="contrasena"></ion-input>
+  </ion-item>
+  <ion-button expand="block" (click)="login()">Ingresar</ion-button>
+  <ion-button (click)="register()">¿No tienes cuenta? Regístrate</ion-button>
+  <!-- Botón de recuperación -->
+    <ion-button fill="clear" color="medium" (click)="recuperarContrasena()">
+      ¿Olvidaste tu contraseña?
+    </ion-button>
+  </div>
+</ion-content>

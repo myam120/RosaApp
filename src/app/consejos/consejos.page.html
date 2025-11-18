@@ -1,0 +1,46 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="end">
+      <ion-button (click)="volver()">Volver</ion-button>
+    </ion-buttons>
+    <ion-buttons slot="start">
+        <ion-back-button (click)="volver()"></ion-back-button>
+      </ion-buttons>
+    <ion-title>Consejos para visitar al médico</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content id="main-content" class="consejos-content">
+  <img src="../../assets/tips.jpg" alt="Visita al médico" class="banner" />
+
+  <div class="text-container">
+    <h2>Antes de tu cita médica</h2>
+    <ul>
+      <li>Haz una lista con tus síntomas, su duración e intensidad.</li>
+      <li>Anota las preguntas o inquietudes que quieras resolver.</li>
+      <li>Revisa los medicamentos que tomas y llévalos anotados.</li>
+    </ul>
+
+    <h2>Durante la consulta</h2>
+    <ul>
+      <li>No dudes en preguntar si algo no te queda claro.</li>
+      <li>Pide que te expliquen los procedimientos o exámenes recomendados.</li>
+      <li>Habla abiertamente sobre tus preocupaciones o molestias.</li>
+    </ul>
+
+    <h2>Después de la cita</h2>
+    <ul>
+      <li>Sigue las indicaciones médicas y guarda tus resultados.</li>
+      <li>Agenda tus próximas citas o estudios.</li>
+      <li>Comparte la información con tus familiares si es necesario.</li>
+    </ul>
+    <br>
+    <p class="footer-text">
+      Recuerda: cuidar de tu salud empieza por una buena comunicación con tu médico.
+    </p>
+
+    <ion-button class="boton" (click)="volver()">
+      Volver a Tips
+    </ion-button>
+  </div>
+</ion-content>

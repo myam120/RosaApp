@@ -1,0 +1,107 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="end">
+      <ion-button (click)="chatbot()"><img src="../../assets/Soy_Rosa.png" width="35Px" alt=""> Habla con Rosa (Chatbot)</ion-button>
+    </ion-buttons>
+    <ion-buttons slot="start">
+      <ion-back-button (click)="volver()"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Consejos para tu bienestar</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="tips-content"> 
+  <div class="tips-container">
+
+    <!-- 1️⃣ Consejos para visitar al médico -->
+    <ion-card class="tip-card">
+      <ion-card-header>
+        <ion-icon name="medkit-outline"></ion-icon>
+        <img src="../../assets/tips.jpg" class="banner" alt="">
+        <ion-card-title>Consejos para visitar al médico</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        Prepárate para tu cita, lleva una lista de síntomas y preguntas.
+        No dudes en expresar tus preocupaciones y pedir aclaraciones.
+        Recuerda que tu salud es lo más importante.
+        Infórmate sobre los exámenes y procedimientos recomendados.
+      </ion-card-content>
+      <ion-button class="boton" routerLink="/consejos">Más información</ion-button>
+    </ion-card>
+
+    <!-- 2️⃣ Buscar sobre el cáncer de mama -->
+    <ion-card class="tip-card">
+      <ion-card-header>
+        <ion-icon name="search-outline"></ion-icon>
+        <img src="../../assets/buscar.png" class="banner" alt="">
+        <ion-card-title>Buscar sobre el cáncer de mama</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        Infórmate a través de fuentes confiables como la OMS o la Secretaría de Salud.
+        Aprende sobre los síntomas, factores de riesgo y métodos de detección temprana.
+        Conocer la información correcta te empodera para tomar decisiones de salud.
+      </ion-card-content>
+      <ion-button class="boton" routerLink="/informacion">Más información</ion-button>
+    </ion-card>
+
+    <!-- 3️⃣ Cáncer y nutrición -->
+    <ion-card class="tip-card">
+      <ion-card-header>
+        <ion-icon name="nutrition-outline"></ion-icon>
+        <img src="../../assets/nutrici.jpg" class="banner" alt="">
+        <ion-card-title>Cáncer y nutrición</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        Mantén una dieta balanceada con frutas, verduras, cereales integrales y proteínas magras.
+        Reduce el consumo de azúcar y grasas saturadas.
+        La buena nutrición fortalece tu sistema inmunológico y mejora tu energía.
+      </ion-card-content>
+      <ion-button class="boton" routerLink="/nutricion">Más información</ion-button>
+    </ion-card>
+
+    <!-- 4️⃣ Ejercicio y actividad física -->
+    <ion-card class="tip-card">
+      <ion-card-header>
+        <ion-icon name="bicycle-outline"></ion-icon>
+        <img src="../../assets/Ejercicio.jpg" class="banner" alt="">
+        <ion-card-title>Ejercicio y actividad física</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        Realiza al menos 30 minutos de actividad física al día, como caminar, nadar o bailar.
+        El ejercicio mejora tu ánimo, reduce el estrés y contribuye a prevenir enfermedades.
+        El ejercicio regular y la actividad física son esenciales.
+      </ion-card-content>
+      <ion-button class="boton" routerLink="/ejercicio">Más información</ion-button>
+    </ion-card>
+
+    <!-- 5️⃣ Juega con nosotros -->
+    <ion-card class="tip-card">
+      <ion-card-header>
+        <ion-icon name="book-outline"></ion-icon>
+        <img src="../../assets/Aprende.png" class="banner" alt="">
+        <ion-card-title>Aprende con nosotros</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        Juega respondiendo un cuestionario sobre el cáncer de mama. Complete un cuestionario gratuito en línea sobre el cáncer de mama y luego
+        elija el siguiente paso. Recuerda que tu salud es lo más importante, prevenir el cáncer de mama es la clave. 
+      </ion-card-content>
+      <ion-button class="boton" routerLink="/quiz">¡Jugar ahora!</ion-button>
+    </ion-card>
+
+    <!-- 6⃣ Otros recursos -->
+    <ion-card class="tip-card">
+      <ion-card-header>
+        <ion-icon name="book-outline"></ion-icon>
+        <img src="../../assets/otros.jpg" class="banner" alt="">
+        <ion-card-title>Otros recursos</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        Consulta asociaciones y programas locales de apoyo a mujeres con cáncer de mama.
+        Participa en grupos de apoyo o charlas educativas.
+        Compartir experiencias puede ayudarte a sentirte acompañada y comprendida.
+      </ion-card-content>
+      <ion-button class="boton" routerLink="/otros">Más información</ion-button>
+    </ion-card>
+
+  </div>
+</ion-content>

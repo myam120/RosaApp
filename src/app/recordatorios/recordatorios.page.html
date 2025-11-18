@@ -1,0 +1,79 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="end">
+      <ion-button (click)="volver()">Volver</ion-button>
+    </ion-buttons>
+    <ion-buttons slot="start">
+      <ion-back-button (click)="volver()"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Recordatorios</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="recordatorios-content">
+  <div class="container">
+
+    <!-- Próximo autoexamen -->
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>📅 Próximo autoexamen</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <p *ngIf="proximaFecha">Tu próximo autoexamen será el:</p>
+        <h2 class="fecha">{{ proximaFecha | date:'fullDate' }}</h2>
+
+        <div *ngIf="diasRestantes !== null" class="progreso-container">
+          <p>Faltan <strong>{{ diasRestantes }}</strong> días</p>
+          <div class="barra-progreso">
+            <div class="progreso" [style.width.%]="progreso"></div>
+          </div>
+        </div>
+        <ion-button expand="block" color="tertiary" (click)="mostrarCalendario = !mostrarCalendario">
+          Cambiar fecha
+        </ion-button>
+
+        <div *ngIf="mostrarCalendario">
+          <ion-datetime presentation="date" (ionChange)="onFechaSeleccionada($event)"></ion-datetime>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Último autoexamen -->
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Último autoexamen realizado</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <p *ngIf="ultimaFecha; else sinRegistro">
+          Tu último autoexamen fue el <strong>{{ ultimaFecha | date:'fullDate' }}</strong>
+        </p>
+        <ng-template #sinRegistro>
+          <p>Aún no has registrado ningún autoexamen.</p>
+        </ng-template>
+
+        <ion-button expand="block" color="success" (click)="registrarExamen()">
+          Registrar nuevo autoexamen
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Historial -->
+    <ion-card *ngIf="historial.length > 0">
+      <ion-card-header>
+        <ion-card-title>📖 Historial de autoexámenes</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-list>
+          <ion-item *ngFor="let item of historial">
+            <ion-icon slot="start" name="calendar-outline" color="tertiary"></ion-icon>
+            <ion-label>
+              <strong>{{ item.fecha_recordatorio | date:'mediumDate' }}</strong>
+              <p style="font-size: 0.9rem; color: #666;">{{ item.mensaje }}</p>
+            </ion-label>
+          </ion-item>
+        </ion-list>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>
+<ion-spinner *ngIf="!proximaFecha" name="crescent" color="tertiary"></ion-spinner>

@@ -1,0 +1,45 @@
+ion-toolbar {
+  --background: #e788ac;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 10px;
+  color: white;
+  font-weight: bold;
+}
+.centros-content {
+  --background: #fff6f9;
+  padding: 10px;
+}
+
+#map {
+  width: 100%;
+  height: 350px;
+  margin: 15px 0;
+}
+
+.info {
+  text-align: center;
+  color: #444;
+}
+
+ion-item h2 {
+  color: #d63384;
+}
+
+.centro-card {
+  border-radius: 15px;
+  margin-bottom: 15px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+}
+
+ion-card-title {
+  color: #d63384;
+  font-weight: bold;
+}
+
+ion-card-content p {
+  color: #444;
+  font-size: 0.95rem;
+  margin: 5px 0;
+}

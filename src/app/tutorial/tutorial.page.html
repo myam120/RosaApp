@@ -1,0 +1,33 @@
+<ion-header class="Menú">
+  <ion-toolbar>
+    <ion-buttons slot="end">
+      <ion-button (click)="volver()">Volver</ion-button>
+    </ion-buttons>
+    <ion-buttons slot="start">
+      <ion-back-button (click)="volver()"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Autoexploración Mamaria</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="tutorial-content">
+  <div class="tutorial-container">
+    <h2>Aprende a realizar tu auto-chequeo</h2>
+    <p class="intro">
+      Este tutorial te guiará paso a paso en la autoexploración mamaria. 
+      Realízala 8 días después de tu periodo menstrual.
+    </p>
+
+    <ion-card *ngFor="let paso of pasos">
+      <ion-card-header>
+        <ion-card-title>{{ paso.numero }}. {{ paso.titulo }}</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <p>{{ paso.descripcion }}</p>
+        <img [src]="paso.imagen" alt="{{ paso.titulo }}" class="tutorial-img" />
+      </ion-card-content>
+    </ion-card>
+
+    <ion-button (click)="resultados()">Cómo te fue</ion-button>
+  </div>
+</ion-content>

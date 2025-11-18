@@ -1,0 +1,90 @@
+ion-toolbar {
+  --background: #e788ac;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 10px;
+  color: white;
+  font-weight: bold;
+}
+.chat-content {
+  --background: #ffffff;
+  padding: 10px;
+}
+
+.chat-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-bottom: 80px;
+}
+
+/* Mensaje del usuario */
+.mensaje-usuario {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.mensaje-usuario .burbuja {
+  background: #ff69b4;
+  color: white;
+  top: 16px;
+  border-radius: 5px 5px 0 5px;
+  padding: 10px 10px;
+  max-width: 55%;  
+  box-shadow: 0 3px 3px rgba(157, 153, 153, 0.1);
+  animation: fadeIn .3s ease-in-out;
+}
+
+/* Mensaje del bot */
+.mensaje-bot {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.mensaje-bot .burbuja {
+  background: white;
+  color: #444;
+  border-radius: 5px 5px 5px 0;
+  padding: 10px 10px;
+  max-width: 55%;
+  border: 1px solid #ffd1e2;
+  box-shadow: 0 3px 3px rgba(79, 79, 79, 0.1);
+  animation: fadeIn .3s ease-in-out;
+}
+
+/* Barra inferior de escribir */
+.input-bar {
+  --background: #fff;
+  padding: 5px;
+  border-top: 2px solid #ffc2d4;
+}
+
+ion-input {
+  background: #fee1ec;
+  padding-left: 12px;
+  border-radius: 10px;
+}
+
+ion-button {
+  margin-left: 8px;
+}
+.chatbot{
+  --background: #ff69b4;
+  --background-activated: #ff85c1;
+    --color: white;
+    font-weight: bold;
+}
+.none{
+  --background: transparent;
+  --color: #ff69b4;
+  border: none;
+  box-shadow: none;
+  font-weight: bold;
+  border-radius: none;
+}
+/* Animación */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}

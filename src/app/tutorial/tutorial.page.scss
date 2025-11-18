@@ -1,0 +1,58 @@
+ion-toolbar {
+  --background: #e788ac;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 10px;
+  color: white;
+  font-weight: bold;
+}
+.tutorial-content {
+  --background: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.tutorial-container {
+  text-align: center;
+  padding: 20px;
+}
+
+h2 {
+  color: #d63384;
+  font-weight: bold;
+}
+
+.intro {
+  color: #6c757d;
+  font-style: italic;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+ion-card {
+  margin-bottom: 20px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+ion-card-title {
+  color: #c2185b;
+  font-weight: bold;
+}
+
+p {
+  text-align: justify;
+}
+
+.tutorial-img {
+  width: 100%;
+  max-width: 500px;
+  margin-top: 10px;
+}
+ion-button {
+  --background: #f97899;
+  --background-activated: #f85480;
+  color: #ffffff;
+  font-weight: bold;
+}

@@ -1,0 +1,28 @@
+<ion-header>
+    <ion-toolbar>
+        <ion-buttons slot="end">
+            <ion-button (click)="volver()">Volver</ion-button>
+        </ion-buttons>
+        <ion-buttons slot="start">
+            <ion-back-button (click)="volver()"></ion-back-button>
+        </ion-buttons>
+        <ion-title>Centros de Diagnóstico</ion-title>
+    </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <p class="info">Encuentra centros de diagnóstico y detección del cáncer de mama cercanos a ti.</p>
+
+  <div id="map"></div>
+
+  <ion-list>
+    <ion-item *ngFor="let centro of centros">
+      <ion-icon name="location-outline" slot="start" color="tertiary"></ion-icon>
+      <ion-label>
+        <h2>{{ centro.nombre }}</h2>
+        <p>{{ centro.direccion }}</p>
+        <p><strong>Tel:</strong> {{ centro.telefono }}</p>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+</ion-content>

@@ -1,0 +1,37 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="end">
+      <ion-button (click)="volver()">Volver</ion-button>
+    </ion-buttons>
+    <ion-buttons slot="start">
+      <ion-back-button (click)="volver()"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Mi Perfil</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="perfil-content">
+  <div class="perfil-container">
+    <img src="../../assets/foto_Perfil.png" alt="Foto de perfil" class="perfil-foto" />
+
+    <ion-card>
+      <ion-item>
+        <ion-label position="stacked">Nombre</ion-label>
+        <ion-input [(ngModel)]="usuario.nombre" [readonly]="!editando"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Correo</ion-label>
+        <ion-input [(ngModel)]="usuario.correo" [readonly]="!editando"></ion-input>
+      </ion-item>
+
+      <ion-button style="--background: #ff4081;" (click)="editarPerfil()">
+        {{ editando ? 'Guardar cambios' : 'Editar perfil' }}
+      </ion-button>
+
+      <ion-button color="medium" (click)="volver()">
+        Cancelar
+      </ion-button>
+    </ion-card>
+  </div>
+</ion-content>
